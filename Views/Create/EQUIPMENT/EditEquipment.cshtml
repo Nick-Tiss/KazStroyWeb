@@ -1,0 +1,87 @@
+﻿@model KazStroyWeb.Models.Equipment
+
+<div class="container">
+
+    <h2 class="text-center mb-5">
+
+        Редактирование оборудования
+
+    </h2>
+
+    <div class="mb-4">
+
+        <a asp-action="EquipmentList"
+           class="btn btn-outline-secondary">
+
+            ← Назад
+
+        </a>
+
+    </div>
+
+    <form method="post">
+
+        <input asp-for="EquipmentId"
+               hidden />
+
+        <select asp-for="ProductId"
+                class="form-select mb-3">
+
+            @foreach (var p in ViewBag.Products)
+            {
+                <option value="@p.ProductId">
+
+                    @p.ProductName
+
+                </option>
+            }
+
+        </select>
+
+
+        <select asp-for="WarehouseId"
+                class="form-select mb-3">
+
+            @foreach (var w in ViewBag.Warehouses)
+            {
+                <option value="@w.WarehouseId">
+
+                    @w.WarehouseName
+
+                </option>
+            }
+
+        </select>
+
+
+        <input asp-for="SerialNumber"
+               class="form-control mb-3" />
+
+
+        <select asp-for="Status"
+                class="form-select mb-4">
+
+            <option>
+
+                На складе
+
+            </option>
+
+            <option>
+
+                В аренде
+
+            </option>
+
+        </select>
+
+
+        <button class="btn btn-warning">
+
+            Сохранить
+
+        </button>
+
+    </form>
+
+</div>

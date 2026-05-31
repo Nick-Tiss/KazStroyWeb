@@ -1,0 +1,241 @@
+﻿@model KazStroyWeb.Models.SaleItem
+
+<div class="container">
+
+    <div class="mb-4">
+
+        <form asp-action="Cancel"
+              asp-route-id="@ViewBag.Id"
+              method="post">
+
+            <button type="submit"
+                    class="btn btn-outline-secondary">
+
+                ← Назад
+
+            </button>
+
+        </form>
+
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+
+            @TempData["Success"]
+
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+
+            @TempData["Error"]
+
+        </div>
+    }
+
+
+    <h1 class="text-center mb-5">
+
+        ПОЗИЦИИ ПРОДАЖИ
+
+    </h1>
+
+
+    <h3>
+
+        Документ №
+        @ViewBag.Id
+
+    </h3>
+
+
+    <form method="post">
+
+        <input type="hidden"
+               name="SaleId"
+               value="@ViewBag.Id" />
+
+
+
+        <div class="mb-3">
+
+            <label>
+
+                Товар
+
+            </label>
+
+            <select asp-for="ProductId"
+                    class="form-select product-select">
+
+                @foreach (var p
+                in ViewBag.Products)
+                {
+                    <option value="@p.ProductId">
+
+                        @p.ProductName
+
+                    </option>
+                }
+
+            </select>
+
+        </div>
+
+
+
+        <div class="mb-3">
+
+            <label>
+
+                Количество
+
+            </label>
+
+            <input asp-for="Quantity"
+                   class="form-control" />
+
+        </div>
+
+
+
+
+        <button class="btn btn-warning">
+
+            Добавить позицию
+
+        </button>
+
+    </form>
+
+    <br>
+
+    <form method="post"
+          asp-action="Complete">
+
+        <input type="hidden"
+               name="id"
+               value="@ViewBag.Id" />
+
+        <button class="btn btn-warning">
+
+            Провести продажу
+
+        </button>
+
+    </form>
+
+
+
+    <br>
+
+
+
+    <form method="post"
+          asp-action="Cancel">
+
+        <input type="hidden"
+               name="id"
+               value="@ViewBag.Id" />
+
+        <button class="btn btn-danger">
+
+            Отменить продажу
+
+        </button>
+
+    </form>
+
+
+
+    <hr>
+
+
+    <h2>
+
+        Текущие позиции
+
+    </h2>
+
+
+    <table class="table">
+
+        <thead>
+
+            <tr>
+
+                <th>
+
+                    Товар
+
+                </th>
+
+                <th>
+
+                    Количество
+
+                </th>
+
+                <th>
+
+                    Цена
+
+                </th>
+
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+            @foreach (var x
+            in ViewBag.Items)
+            {
+                <tr>
+
+                    <td>
+
+                        @x.Product.ProductName
+
+                    </td>
+
+                    <td>
+
+                        @x.Quantity
+
+                    </td>
+
+                    <td>
+
+                        @x.Price
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>
+
+@section Scripts
+{
+    <script>
+
+        $(document).ready(function () {
+            $('.product-select').select2(
+                {
+                    placeholder: "Введите название товара",
+                    width: '100%'
+                });
+        });
+
+    </script>
+}

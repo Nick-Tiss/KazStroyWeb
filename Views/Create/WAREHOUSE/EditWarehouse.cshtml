@@ -1,0 +1,64 @@
+﻿@model KazStroyWeb.Models.Warehouse
+
+<div class="container">
+
+    <h2 class="text-center mb-5">
+
+        Редактирование склада
+
+    </h2>
+
+    <div class="mb-4">
+
+        <a asp-controller="Create"
+           asp-action="WarehouseList"
+           class="btn btn-outline-secondary">
+
+            ← Назад
+
+        </a>
+
+    </div>
+
+    <form method="post">
+
+        <input asp-for="WarehouseId"
+               hidden />
+
+        <div class="mb-3">
+
+            <label>
+
+                Название склада
+
+            </label>
+
+            <input asp-for="WarehouseName"
+                   class="form-control" />
+
+        </div>
+
+
+        <div class="mb-4">
+
+            <label>
+
+                Адрес
+
+            </label>
+
+            <input asp-for="Address"
+                   class="form-control" />
+
+        </div>
+
+
+        <button class="btn btn-warning">
+
+            Сохранить
+
+        </button>
+
+    </form>
+
+</div>

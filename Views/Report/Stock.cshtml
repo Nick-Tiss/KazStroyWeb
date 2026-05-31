@@ -1,0 +1,196 @@
+﻿@model dynamic
+
+<div class="container mt-5">
+
+    <h1 style="
+        color:#f4b400;
+        text-align:center;">
+
+        ОТЧЕТ ПО ОСТАТКАМ
+
+    </h1>
+
+    <br>
+
+    <a asp-action="Index"
+       asp-controller="Menu"
+       class="btn btn-outline-secondary">
+
+        ← Назад
+
+    </a>
+
+    <br>
+    <br>
+
+    <table class="table">
+
+        <thead>
+
+            <tr>
+
+                <th>Товар</th>
+
+                <th>Приход</th>
+
+                <th>Продано</th>
+
+                <th>Остаток</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @foreach (
+            var x
+            in Model)
+            {
+                <tr>
+
+                    <td>
+
+                        @x.Name
+
+                    </td>
+
+                    <td>
+
+                        @x.Supply
+
+                    </td>
+
+                    <td>
+
+                        @x.Sale
+
+                    </td>
+
+                    <td>
+
+                        <b>
+
+                            @x.Balance
+
+                        </b>
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+    <br>
+    <br>
+
+    <h2 style="
+        color:#f4b400;">
+
+        ОБОРУДОВАНИЕ
+
+    </h2>
+
+    <table class="table">
+
+        <thead>
+
+            <tr>
+
+                <th>
+
+                    Наименование
+
+                </th>
+
+                <th>
+
+                    В наличии
+
+                </th>
+
+                <th>
+
+                    В аренде
+
+                </th>
+
+                <th>
+
+                    На складе
+
+                </th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @foreach (
+            var x
+            in ViewBag.Equipment)
+            {
+                <tr>
+
+                    <td>
+
+                        @x.Name
+
+                    </td>
+
+                    <td>
+
+                        @x.Total
+
+                    </td>
+
+                    <td>
+
+                        @x.Rent
+
+                    </td>
+
+                    <td>
+
+                        <b>
+
+                            @x.Warehouse
+
+                        </b>
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+</div>
+
+
+
+<style>
+
+    body{
+    background:#2F2D33;
+    color:white;
+    }
+
+    table{
+    color:white;
+    }
+
+    thead{
+    color:#f4b400;
+    }
+
+    tr{
+    border-color:#666;
+    }
+
+</style>

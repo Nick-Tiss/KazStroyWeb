@@ -1,0 +1,262 @@
+﻿@using Microsoft.AspNetCore.Http
+
+@{
+    var role =
+
+    Context.Session.GetString(
+    "Role");
+}
+@{
+    ViewData["Title"] = "Главное меню";
+}
+
+<div class="container">
+
+    <h1 class="text-center mb-5"
+        style="
+        color:#f4b400;
+        font-weight:700;">
+
+        ГЛАВНОЕ МЕНЮ
+
+    </h1>
+
+
+    <div class="row g-4 justify-content-center">
+
+        <!-- Сущности -->
+        @if (
+             role == "Admin"
+              ||
+            role == "Owner")
+        {
+
+            <div class="col-md-4">
+
+                <div class="card shadow h-100"
+                style="
+                background:#303040;
+                border:none;
+                border-radius:18px;">
+
+                    <div class="card-body">
+
+                        <h3 style="color:#f4b400;">
+
+                            Сущности
+
+                        </h3>
+
+                        <p style="color:#d0d0d0;">
+
+                            CRUD
+                            (создание, просмотр,
+                            редактирование,
+                            удаление)
+
+                        </p>
+
+                        <a asp-controller="Create"
+                        asp-action="Index"
+                        class="btn"
+                        style="
+                        background:#f4b400;
+                        color:#23232e;
+                        font-weight:600;">
+
+                            Открыть
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        }
+
+        <!-- Поставки -->
+        @if (
+                            role=="Owner"
+                            ||
+                            role=="Admin")
+        {
+
+            <div class="col-md-4">
+
+                <div class="card shadow h-100"
+                style="
+                background:#303040;
+                border:none;
+                border-radius:18px;">
+
+                    <div class="card-body">
+
+                        <h3 style="color:#f4b400;">
+
+                            Поставки
+
+                        </h3>
+
+                        <p style="color:#d0d0d0;">
+
+                            Регистрация поступления
+
+                        </p>
+
+                        <a asp-controller="Supply"
+                        asp-action="Index"
+                        class="btn"
+                        style="
+                        background:#f4b400;
+                        color:#23232e;
+                        font-weight:600;">
+
+                            Открыть
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        }
+
+        <!-- Продажи -->
+
+        <div class="col-md-4">
+
+            <div class="card shadow h-100"
+                 style="
+                background:#303040;
+                border:none;
+                border-radius:18px;">
+
+                <div class="card-body">
+
+                    <h3 style="color:#f4b400;">
+
+                        Продажи
+
+                    </h3>
+
+                    <p style="color:#d0d0d0;">
+
+                        Оформление реализации
+
+                    </p>
+
+                    <a asp-controller="Sale"
+                       asp-action="Index"
+                       class="btn"
+                       style="
+                        background:#f4b400;
+                        color:#23232e;
+                        font-weight:600;">
+
+                        Открыть
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Аренда -->
+
+        <div class="col-md-4">
+
+            <div class="card shadow h-100"
+                 style="
+                background:#303040;
+                border:none;
+                border-radius:18px;">
+
+                <div class="card-body">
+
+                    <h3 style="color:#f4b400;">
+
+                        Аренда
+
+                    </h3>
+
+                    <p style="color:#d0d0d0;">
+
+                        Управление оборудованием
+
+                    </p>
+
+                    <a asp-controller="Rental"
+                       asp-action="Index"
+                       class="btn"
+                       style="
+                        background:#f4b400;
+                        color:#23232e;
+                        font-weight:600;">
+
+                        Открыть
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Отчёты -->
+
+        <div class="col-md-4">
+
+            <div class="card shadow h-100"
+                 style="
+                background:#303040;
+                border:none;
+                border-radius:18px;">
+
+                <div class="card-body">
+
+                    <h3 style="
+                        color:#f4b400;">
+
+                        Отчеты
+
+                    </h3>
+
+                    <p style="
+                        color:#d0d0d0;">
+
+                        Актуальные остатки
+
+                    </p>
+
+                    <a asp-controller="Report"
+                       asp-action="Index"
+                       class="btn"
+                       style="
+                        background:#f4b400;
+                        color:#23232e;
+                        font-weight:600;">
+
+                        Открыть
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

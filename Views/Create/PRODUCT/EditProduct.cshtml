@@ -1,0 +1,113 @@
+﻿@model KazStroyWeb.Models.Product
+
+<div class="container">
+
+    <h2 class="text-center mb-5">
+
+        Редактирование товара
+
+    </h2>
+
+    <div class="mb-4">
+
+        <a asp-controller="Create"
+           asp-action="ProductList"
+           class="btn btn-outline-secondary">
+
+            ← Назад
+
+        </a>
+
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+
+            @TempData["Success"]
+
+        </div>
+    }
+
+    <form method="post">
+
+        <input asp-for="ProductId"
+               hidden />
+
+        <div class="mb-3">
+
+            <label>
+
+                Название
+
+            </label>
+
+            <input asp-for="ProductName"
+                   class="form-control" />
+
+        </div>
+
+
+        <div class="mb-3">
+
+            <label>
+
+                Категория
+
+            </label>
+
+            <input asp-for="Category"
+                   class="form-control" />
+
+        </div>
+
+
+        <div class="mb-3">
+
+            <label>
+
+                Единица измерения
+
+            </label>
+
+            <select asp-for="Unit"
+                    class="form-select">
+
+                <option>Шт</option>
+
+                <option>Кг</option>
+
+                <option>Метр</option>
+
+                <option>Литр</option>
+
+                <option>Упаковка</option>
+
+            </select>
+
+        </div>
+
+
+        <div class="mb-4">
+
+            <label>
+
+                Цена продажи
+
+            </label>
+
+            <input asp-for="SalePrice"
+                   class="form-control" />
+
+        </div>
+
+
+        <button class="btn btn-warning">
+
+            Сохранить
+
+        </button>
+
+    </form>
+
+</div>

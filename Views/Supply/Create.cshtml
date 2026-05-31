@@ -1,0 +1,142 @@
+﻿@model KazStroyWeb.Models.Supply
+
+<div class="container">
+
+    <h1 class="text-center mb-5">
+
+        СОЗДАНИЕ ПОСТАВКИ
+
+    </h1>
+
+    <div class="mb-4">
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+
+            ← Назад
+
+        </a>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="card-body">
+
+            <form method="post">
+
+                <div class="mb-3">
+
+                    <label>
+
+                        Поставщик
+
+                    </label>
+
+                    <select asp-for="SupplierId"
+                            class="form-select">
+
+                        @foreach (var s
+                        in ViewBag.Suppliers)
+                        {
+                            <option value="@s.SupplierId">
+
+                                @s.SupplierName
+
+                            </option>
+                        }
+
+                    </select>
+
+                </div>
+
+
+
+                <div class="mb-3">
+
+                    <label>
+
+                        Склад
+
+                    </label>
+
+                    <select asp-for="WarehouseId"
+                            class="form-select">
+
+                        @foreach (var w
+                        in ViewBag.Warehouses)
+                        {
+                            <option value="@w.WarehouseId">
+
+                                @w.WarehouseName
+
+                            </option>
+                        }
+
+                    </select>
+
+                </div>
+
+
+
+                <div class="mb-4">
+
+                    <label>
+
+                        Дата накладной
+
+                    </label>
+
+                    <div class="d-flex gap-2">
+
+                        <input id="invoiceDate"
+                               type="date"
+                               asp-for="InvoiceDate"
+                               class="form-control" />
+
+                        <button type="button"
+                                class="btn btn-warning"
+                                onclick="setToday()">
+
+                            Сегодня
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <button type="submit"
+                        class="btn btn-warning">
+
+                    Создать документ
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script>
+
+            function setToday() {
+                let today =
+                    new Date()
+                        .toISOString()
+                        .split("T")[0];
+
+                document
+                    .getElementById(
+                        "invoiceDate")
+                    .value =
+                    today;
+            }
+
+    </script>
+
+</div>

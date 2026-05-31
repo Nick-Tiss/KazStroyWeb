@@ -1,0 +1,39 @@
+﻿@model List<KazStroyWeb.Models.Product>
+
+@{
+    ViewData["Title"] = "Товары";
+}
+
+<h2>Список товаров</h2>
+
+<hr />
+
+<table class="table">
+
+    <thead>
+
+        <tr>
+
+            <th>ID</th>
+            <th>Название</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>@item.ProductId</td>
+
+                <td>@item.ProductName</td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

@@ -1,0 +1,181 @@
+﻿@model KazStroyWeb.Models.LoginViewModel
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <title>Авторизация</title>
+
+    <style>
+
+            body {
+                background: #2b2b38;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+                margin: 0;
+                font-family: Segoe UI, sans-serif;
+            }
+
+
+
+            .box {
+                background: #303040;
+                padding: 55px;
+                border-radius: 20px;
+                width: 420px;
+                text-align: center;
+            }
+
+
+
+            .logo {
+                width: 220px;
+                height: 70px;
+                margin: 0 auto 35px;
+                background: #f4b400;
+                color: #2b2b38;
+                border-radius: 999px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 24px;
+                font-weight: 700;
+                letter-spacing: 1px;
+            }
+
+
+
+            h2 {
+                color: #f4b400;
+                margin-bottom: 40px;
+            }
+
+
+
+            label {
+                display: block;
+                text-align: left;
+                color: #f4b400;
+                margin-top: 20px;
+            }
+
+
+
+            input {
+                width: 100%;
+                height: 46px;
+                background: #2b2b38;
+                border: 2px solid #f4b400;
+                color: #ffffff;
+                border-radius: 4px;
+                padding-left: 10px;
+                box-sizing: border-box;
+            }
+
+
+
+                input:focus {
+                    outline: none;
+                    border-color: #ffd54f;
+                }
+
+
+
+            button {
+                margin-top: 35px;
+                background: #f4b400;
+                color: #23232e;
+                border: none;
+                padding: 14px 45px;
+                border-radius: 30px;
+                font-size: 18px;
+                font-weight: 600;
+                cursor: pointer;
+            }
+
+
+
+                button:hover {
+                    background: #ffd54f;
+                }
+
+
+
+            .error {
+                color: #ff6b6b;
+                margin-bottom: 20px;
+            }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="box">
+
+        <div class="logo">
+
+            ТОО "КазСтрой"
+
+        </div>
+
+        <h2 style="
+            color:#f4b400;
+            margin-bottom:40px;">
+
+            АВТОРИЗУЙТЕСЬ
+
+        </h2>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="error">
+
+                @ViewBag.Error
+
+            </div>
+        }
+
+        <form method="post">
+
+            <label>
+
+                Логин
+
+            </label>
+
+            <input asp-for="Login" />
+
+            <label>
+
+                Пароль
+
+            </label>
+
+            <input asp-for="Password"
+                   type="password" />
+
+            <button type="submit">
+
+                Войти
+
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

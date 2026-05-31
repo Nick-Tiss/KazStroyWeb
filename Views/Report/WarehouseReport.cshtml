@@ -1,0 +1,169 @@
+﻿@{
+    ViewData["Title"] = "Отчет по складу";
+}
+
+<div class="container mt-5">
+
+    <a asp-controller="Report"
+       asp-action="Warehouse"
+       class="btn btn-dark mb-4">
+
+        ← Назад
+
+    </a>
+
+
+
+    <h1 class="text-warning text-center mb-5">
+
+        @ViewBag.Warehouse
+
+    </h1>
+
+
+
+    <!-- МАТЕРИАЛЫ -->
+
+    <h2 class="text-warning mb-4">
+
+        Материалы
+
+    </h2>
+
+
+
+    <table class="table table-dark table-hover mb-5">
+
+        <thead>
+
+            <tr>
+
+                <th>
+
+                    Товар
+
+                </th>
+
+                <th>
+
+                    Количество
+
+                </th>
+
+            </tr>
+
+        </thead>
+
+
+
+        <tbody>
+
+            @foreach (var x in ViewBag.Materials)
+            {
+                <tr>
+
+                    <td>
+
+                        @x.Product
+
+                    </td>
+
+                    <td>
+
+                        @x.Quantity
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+
+
+    <!-- ОБОРУДОВАНИЕ -->
+
+    <h2 class="text-warning mb-4">
+
+        Оборудование
+
+    </h2>
+
+
+
+    <table class="table table-dark table-hover">
+
+        <thead>
+
+            <tr>
+
+                <th>
+
+                    Оборудование
+
+                </th>
+
+                <th>
+
+                    Всего
+
+                </th>
+
+                <th>
+
+                    В аренде
+
+                </th>
+
+                <th>
+
+                    На складе
+
+                </th>
+
+            </tr>
+
+        </thead>
+
+
+
+        <tbody>
+
+            @foreach (var x in ViewBag.Equipment)
+            {
+                <tr>
+
+                    <td>
+
+                        @x.Product
+
+                    </td>
+
+                    <td>
+
+                        @x.Total
+
+                    </td>
+
+                    <td>
+
+                        @x.InRental
+
+                    </td>
+
+                    <td>
+
+                        @x.InStock
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>

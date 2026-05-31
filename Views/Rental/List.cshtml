@@ -1,0 +1,134 @@
+﻿@model List<KazStroyWeb.Models.Rental>
+
+<div class="container">
+
+    <div class="mb-4">
+
+        <a asp-controller="Rental"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+
+            ← Назад
+
+        </a>
+
+    </div>
+
+    <h1 class="text-center mb-5">
+
+        АКТИВНЫЕ АРЕНДЫ
+
+    </h1>
+
+
+    <table class="table">
+
+        <thead>
+
+            <tr>
+
+                <th>
+
+                    Клиент
+
+                </th>
+
+                <th>
+
+                    Оборудование
+
+                </th>
+
+                <th>
+
+                    Серийный номер
+
+                </th>
+
+                <th>
+
+                    Начало
+
+                </th>
+
+                <th>
+
+                    Конец
+
+                </th>
+
+                <th>
+
+                    Действие
+
+                </th>
+
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+            @foreach (var r
+            in Model)
+            {
+                <tr>
+
+                    <td>
+
+                        @r.Client.ClientName
+
+                    </td>
+
+                    <td>
+
+                        @r.Equipment.Product.ProductName
+
+                    </td>
+
+                    <td>
+
+                        @r.Equipment.SerialNumber
+
+                    </td>
+
+                    <td>
+
+                        @r.RentalStartDate
+
+                    </td>
+
+                    <td>
+
+                        @r.RentalEndDate
+
+                    </td>
+
+                    <td>
+
+                        <form method="post"
+                              asp-action="Return">
+
+                            <input type="hidden"
+                                   name="id"
+                                   value="@r.RentalId" />
+
+                            <button class="btn btn-warning">
+
+                                Вернуть
+
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>

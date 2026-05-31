@@ -1,0 +1,78 @@
+﻿@model KazStroyWeb.Models.Client
+
+<div class="container">
+
+    <h2 class="text-center mb-5">
+
+        Редактирование клиента
+
+    </h2>
+
+    <div class="mb-4">
+
+        <a asp-controller="Create"
+           asp-action="ClientList"
+           class="btn btn-outline-secondary">
+
+            ← Назад
+
+        </a>
+
+    </div>
+
+    <form method="post">
+
+        <input asp-for="ClientId"
+               hidden />
+
+        <div class="mb-3">
+
+            <label>
+
+                Имя клиента
+
+            </label>
+
+            <input asp-for="ClientName"
+                   class="form-control" />
+
+        </div>
+
+
+        <div class="mb-3">
+
+            <label>
+
+                Контакты
+
+            </label>
+
+            <input asp-for="ContactInfo"
+                   class="form-control" />
+
+        </div>
+
+
+        <div class="mb-4">
+
+            <label>
+
+                Телефон
+
+            </label>
+
+            <input asp-for="ClientPhone"
+                   class="form-control" />
+
+        </div>
+
+
+        <button class="btn btn-warning">
+
+            Сохранить
+
+        </button>
+
+    </form>
+
+</div>

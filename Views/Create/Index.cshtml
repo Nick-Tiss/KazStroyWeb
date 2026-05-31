@@ -1,0 +1,140 @@
+﻿@{
+    ViewData["Title"] = "Создание сущностей";
+}
+
+<div class="container">
+
+    <h2 class="text-center mb-5"
+        style="
+        color:#f4b400;
+        font-weight:700;">
+
+        СОЗДАНИЕ СУЩНОСТЕЙ
+
+    </h2>
+
+
+    <div class="mb-4">
+
+        <a asp-controller="Menu"
+           asp-action="Index"
+           class="btn"
+           style="
+            background:#303040;
+            color:#f4b400;
+            border:none;">
+
+            ← Назад
+
+        </a>
+
+    </div>
+
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+
+            <div class="card shadow"
+                 style="
+                background:#303040;
+                color:#f4b400;
+                border:none;
+                border-radius:18px;">
+
+                <div class="card-body p-5">
+
+                    <label class="mb-3 fw-bold"
+                           style="
+                        color:#f4b400;">
+
+                        Выберите тип сущности
+
+                    </label>
+
+
+                    <select id="entitySelect"
+                            class="form-select mb-4"
+                            style="
+                        background:#23232e;
+                        color:#f4b400;
+                        border:1px solid #f4b400;">
+
+                        <option value="Product">
+                            Товар
+                        </option>
+
+                        <option value="Supplier">
+                            Поставщик
+                        </option>
+
+                        <option value="Client">
+                            Клиент
+                        </option>
+
+                        <option value="Warehouse">
+                            Склад
+                        </option>
+
+                        <option value="Equipment">
+                            Оборудование
+                        </option>
+
+                    </select>
+
+
+                    <button class="btn w-100"
+                            style="
+                        background:#f4b400;
+                        color:#23232e;
+                        font-weight:700;
+                        border:none;"
+                            onclick="goNext()">
+
+                        ДАЛЕЕ
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    function goNext() {
+        const value =
+            document
+                .getElementById(
+                    "entitySelect")
+                .value;
+
+        if (value === "Product") {
+            window.location.href =
+                "/Create/ProductMenu";
+        }
+
+        else if (value === "Supplier") {
+            window.location.href =
+                "/Create/SupplierMenu";
+        }
+        else if (value === "Client") {
+            window.location.href =
+                "/Create/ClientMenu";
+        }
+        else if (value === "Warehouse") {
+            window.location.href =
+                "/Create/WarehouseMenu";
+        }
+        else if (value === "Equipment") {
+            window.location.href =
+                "/Create/EquipmentMenu";
+        }
+    }
+
+</script>

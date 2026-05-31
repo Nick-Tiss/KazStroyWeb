@@ -1,0 +1,108 @@
+﻿<div class="container">
+
+    <div class="mb-4">
+
+        <a asp-controller="Menu"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+
+            ← Назад
+
+        </a>
+
+    </div>
+
+    <h1 class="text-center mb-5"
+        style="
+        color:#f4b400;">
+
+        АРЕНДА
+
+    </h1>
+
+
+    <div class="row justify-content-center g-4">
+
+        <div class="col-md-6">
+
+            <div class="card shadow h-100"
+                 style="
+                background:#303040;
+                border:none;
+                border-radius:18px;">
+
+                <div class="card-body text-center">
+
+                    <h3 style="color:#f4b400;">
+
+                        Оформить аренду
+
+                    </h3>
+
+                    <p style="color:#d0d0d0;">
+
+                        Передача оборудования клиенту
+
+                    </p>
+
+                    <a asp-action="Create"
+                       class="btn"
+                       style="
+                        background:#f4b400;
+                        color:#23232e;
+                        min-width:140px;">
+
+                        Открыть
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="col-md-6">
+
+            <div class="card shadow h-100"
+                 style="
+                background:#303040;
+                border:none;
+                border-radius:18px;">
+
+                <div class="card-body text-center">
+
+                    <h3 style="color:#f4b400;">
+
+                        Учет аренды
+
+                    </h3>
+
+                    <p style="color:#d0d0d0;">
+
+                        Контроль выданного оборудования
+
+                    </p>
+
+                    <a asp-action="List"
+                       class="btn"
+                       style="
+                        background:#f4b400;
+                        color:#23232e;
+                        min-width:140px;">
+
+                        Открыть
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

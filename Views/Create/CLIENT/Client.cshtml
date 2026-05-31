@@ -1,0 +1,106 @@
+﻿@model KazStroyWeb.Models.Client
+
+@{
+    ViewData["Title"] =
+    "Создание клиента";
+}
+
+<div class="container">
+
+    <h2 class="text-center mb-5">
+
+        Создание клиента
+
+    </h2>
+
+    <div class="mb-4">
+
+        <a asp-controller="Create"
+           asp-action="ClientMenu"
+           class="btn btn-outline-secondary">
+
+            ← Назад
+
+        </a>
+
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+
+            @TempData["Success"]
+
+        </div>
+    }
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="card">
+
+                <div class="card-body">
+
+                    <form method="post">
+
+                        <div class="mb-3">
+
+                            <label>
+
+                                Имя клиента
+
+                            </label>
+
+                            <input asp-for="ClientName"
+                                   class="form-control" />
+
+                        </div>
+
+
+                        <div class="mb-3">
+
+                            <label>
+
+                                Контактная информация
+
+                            </label>
+
+                            <input asp-for="ContactInfo"
+                                   class="form-control" />
+
+                        </div>
+
+
+                        <div class="mb-4">
+
+                            <label>
+
+                                Телефон
+
+                            </label>
+
+                            <input asp-for="ClientPhone"
+                                   class="form-control" />
+
+                        </div>
+
+
+                        <button type="submit"
+                                class="btn btn-warning w-100">
+
+                            Создать клиента
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

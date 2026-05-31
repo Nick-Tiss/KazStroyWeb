@@ -1,0 +1,146 @@
+﻿<div class="container mt-5">
+
+    <h1 style="
+        color:#f4b400;
+        text-align:center;">
+
+        ОТЧЁТЫ
+
+    </h1>
+
+    <br><br>
+
+    <div class="mb-4">
+
+        <a asp-controller="Menu"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+
+            ← Назад
+
+        </a>
+
+    </div>
+
+    <div class="row justify-content-center">
+
+
+        <div class="col-md-4">
+
+            <div class="card shadow h-100"
+                 style="
+                background:#303040;
+                border:none;
+                border-radius:18px;">
+
+                <div class="card-body text-center">
+
+                    <h3 style="
+                        color:#f4b400;">
+
+                        Остатки по складам
+
+                    </h3>
+
+                    <p style="
+                        color:#d0d0d0;">
+
+                        Актуальное количество товаров
+
+                    </p>
+
+                    <a asp-controller="Report"
+                       asp-action="Warehouse"
+                       class="btn"
+                       style="
+                        background:#f4b400;
+                        color:#23232e;">
+
+                        Открыть
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="col-md-4">
+
+            <div class="card shadow h-100"
+                 style="
+                background:#303040;
+                border:none;
+                border-radius:18px;">
+
+                <div class="card-body text-center">
+
+                    <h3 style="
+                        color:#f4b400;">
+
+                        Отчёт по аренде
+
+                    </h3>
+
+                    <p style="
+                        color:#d0d0d0;">
+
+                        Оборудование в аренде
+
+                    </p>
+
+                    <a asp-controller="Report"
+                       asp-action="RentalReport"
+                       class="btn"
+                       style="
+                        background:#f4b400;
+                        color:#23232e;">
+
+                        Открыть
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card bg-dark text-white h-100">
+
+                <div class="card-body">
+
+                    <h3 class="text-warning">
+
+                        Отчет по продажам
+
+                    </h3>
+
+                    <p>
+
+                        История проведенных продаж
+
+                    </p>
+
+                    <a asp-controller="Report"
+                       asp-action="SalesReport"
+                       class="btn btn-warning">
+
+                        Открыть
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

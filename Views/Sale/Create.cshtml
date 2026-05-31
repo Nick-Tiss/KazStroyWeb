@@ -1,0 +1,146 @@
+﻿@model KazStroyWeb.Models.Sale
+
+<div class="container">
+
+    <h1 class="text-center mb-5">
+
+        СОЗДАНИЕ ПРОДАЖИ
+
+    </h1>
+
+    <div class="mb-4">
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+
+            ← Назад
+
+        </a>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="card-body">
+
+            <form method="post">
+
+                <div class="mb-3">
+
+                    <label>
+
+                        Клиент
+
+                    </label>
+
+                    <select asp-for="ClientId"
+                            class="form-select">
+
+                        @foreach (var c
+                        in ViewBag.Clients)
+                        {
+                            <option value="@c.ClientId">
+
+                                @c.ClientName
+
+                            </option>
+                        }
+
+                    </select>
+
+                </div>
+
+
+
+                <div class="mb-3">
+
+                    <label>
+
+                        Склад
+
+                    </label>
+
+                    <select asp-for="WarehouseId"
+                            class="form-select">
+
+                        @foreach (var w
+                        in ViewBag.Warehouses)
+                        {
+                            <option value="@w.WarehouseId">
+
+                                @w.WarehouseName
+
+                            </option>
+                        }
+
+                    </select>
+
+                </div>
+
+
+
+                <div class="mb-4">
+
+                    <label>
+
+                        Дата продажи
+
+                    </label>
+
+                    <div class="d-flex gap-2">
+
+                        <input type="date"
+                               asp-for="SaleDate"
+                               class="form-control"
+                               id="saleDate" />
+
+                        <button type="button"
+                                class="btn"
+                                style="
+                            background:#f4b400;
+                            color:#23232e;"
+                                onclick="today()">
+
+                            Сегодня
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <button type="submit"
+                        class="btn btn-warning">
+
+                    Создать документ
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    function today() {
+        document
+            .getElementById(
+                "saleDate")
+
+            .value =
+
+            new Date()
+
+                .toISOString()
+
+                .split("T")[0];
+    }
+
+</script>

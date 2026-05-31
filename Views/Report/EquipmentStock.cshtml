@@ -1,0 +1,96 @@
+﻿@model dynamic
+
+<div class="container mt-5">
+
+    <a asp-controller="Menu"
+       asp-action="Index"
+       class="btn btn-dark mb-4">
+
+        ← Назад
+
+    </a>
+
+
+
+    <h1 class="text-warning text-center mb-5">
+
+        ОТЧЕТ ПО ОБОРУДОВАНИЮ
+
+    </h1>
+
+
+
+    <table class="table table-dark table-hover">
+
+        <thead>
+
+            <tr>
+
+                <th>
+
+                    Оборудование
+
+                </th>
+
+                <th>
+
+                    Всего
+
+                </th>
+
+                <th>
+
+                    В аренде
+
+                </th>
+
+                <th>
+
+                    На складе
+
+                </th>
+
+            </tr>
+
+        </thead>
+
+
+
+        <tbody>
+
+            @foreach (var x in Model)
+            {
+                <tr>
+
+                    <td>
+
+                        @x.Product
+
+                    </td>
+
+                    <td>
+
+                        @x.Total
+
+                    </td>
+
+                    <td>
+
+                        @x.InRental
+
+                    </td>
+
+                    <td>
+
+                        @x.InStock
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>

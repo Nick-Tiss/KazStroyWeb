@@ -1,0 +1,130 @@
+﻿@model List<KazStroyWeb.Models.Equipment>
+
+<div class="container">
+
+    <h2 class="text-center mb-4">
+
+        Список оборудования
+
+    </h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+
+            @TempData["Success"]
+
+        </div>
+    }
+
+    <div class="mb-4">
+
+        <a asp-controller="Create"
+           asp-action="EquipmentMenu"
+           class="btn btn-outline-secondary">
+
+            ← Назад
+
+        </a>
+
+    </div>
+
+    <table class="table">
+
+        <thead>
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>Товар</th>
+
+                <th>Склад</th>
+
+                <th>Серийный</th>
+
+                <th>Статус</th>
+
+                <th>Действия</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+
+                    <td>
+
+                        @item.EquipmentId
+
+                    </td>
+
+                    <td>
+
+                        @item.Product.ProductName
+
+                    </td>
+
+                    <td>
+
+                        @item.Warehouse.WarehouseName
+
+                    </td>
+
+                    <td>
+
+                        @item.SerialNumber
+
+                    </td>
+
+                    <td>
+
+                        @item.Status
+
+                    </td>
+
+                    <td>
+
+                        <div class="d-flex gap-2">
+
+                            <a asp-action="EditEquipment"
+                               asp-route-id="@item.EquipmentId"
+                               class="btn btn-primary">
+
+                                Редактировать
+
+                            </a>
+
+                            <form method="post"
+                                  asp-action="DeleteEquipment">
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@item.EquipmentId" />
+
+                                <button class="btn btn-danger"
+                                        onclick="return confirm(
+                                    'Удалить оборудование?')">
+
+                                    Удалить
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>

@@ -1,0 +1,153 @@
+﻿@model KazStroyWeb.Models.Rental
+
+<div class="container">
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+
+            @TempData["Success"]
+
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+
+            @TempData["Error"]
+
+        </div>
+    }
+
+    <h1 class="text-center mb-5">
+
+        ОФОРМЛЕНИЕ АРЕНДЫ
+
+    </h1>
+
+
+    <div class="mb-4">
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+
+            ← Назад
+
+        </a>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="card-body">
+
+            <form method="post">
+
+                <div class="mb-3">
+
+                    <label>
+
+                        Клиент
+
+                    </label>
+
+                    <select asp-for="ClientId"
+                            class="form-select">
+
+                        @foreach (var c
+                        in ViewBag.Clients)
+                        {
+                            <option value="@c.ClientId">
+
+                                @c.ClientName
+
+                            </option>
+                        }
+
+                    </select>
+
+                </div>
+
+
+
+                <div class="mb-3">
+
+                    <label>
+
+                        Оборудование
+
+                    </label>
+
+                    <select asp-for="EquipmentId"
+                            class="form-select">
+
+                        @foreach (var e
+                        in ViewBag.Equipment)
+                        {
+                            <option value="@e.EquipmentId">
+
+                                @e.Product.ProductName
+
+                                |
+
+                                Серийный №
+
+                                @e.SerialNumber
+
+                            </option>
+                        }
+
+                    </select>
+
+                </div>
+
+
+
+                <div class="mb-3">
+
+                    <label>
+
+                        Дата начала
+
+                    </label>
+
+                    <input type="date"
+                           asp-for="RentalStartDate"
+                           class="form-control" />
+
+                </div>
+
+
+
+                <div class="mb-4">
+
+                    <label>
+
+                        Дата окончания
+
+                    </label>
+
+                    <input type="date"
+                           asp-for="RentalEndDate"
+                           class="form-control" />
+
+                </div>
+
+
+
+                <button type="submit"
+                        class="btn btn-warning">
+
+                    Оформить аренду
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

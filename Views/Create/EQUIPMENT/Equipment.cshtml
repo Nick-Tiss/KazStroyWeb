@@ -1,0 +1,127 @@
+﻿@model KazStroyWeb.Models.Equipment
+
+<div class="container">
+
+    <h2 class="text-center mb-5">
+
+        Создание оборудования
+
+    </h2>
+
+    <div class="mb-4">
+
+        <a asp-controller="Create"
+           asp-action="EquipmentMenu"
+           class="btn btn-outline-secondary">
+
+            ← Назад
+
+        </a>
+
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+
+            @TempData["Success"]
+
+        </div>
+    }
+
+    <form method="post">
+
+        <div class="mb-3">
+
+            <label>
+
+                Товар
+
+            </label>
+
+            <select asp-for="ProductId"
+                    class="form-select">
+
+                @foreach (var p in ViewBag.Products)
+                {
+                    <option value="@p.ProductId">
+
+                        @p.ProductName
+
+                    </option>
+                }
+
+            </select>
+
+        </div>
+
+
+        <div class="mb-3">
+
+            <label>
+
+                Склад
+
+            </label>
+
+            <select asp-for="WarehouseId"
+                    class="form-select">
+
+                @foreach (var w in ViewBag.Warehouses)
+                {
+                    <option value="@w.WarehouseId">
+
+                        @w.WarehouseName
+
+                    </option>
+                }
+
+            </select>
+
+        </div>
+
+
+        <div class="mb-3">
+
+            <label>
+
+                Серийный номер
+
+            </label>
+
+            <input asp-for="SerialNumber"
+                   class="form-control" />
+
+        </div>
+
+
+        <div class="mb-4">
+
+            <label>
+
+                Статус
+
+            </label>
+
+            <input type="text"
+                   class="form-control"
+                   value="На складе"
+                   disabled />
+
+            <input type="hidden"
+                   asp-for="Status"
+                   value="На складе" />
+
+        </div>
+
+
+        <button type="submit"
+                class="btn btn-warning w-100">
+
+            Создать оборудование
+
+        </button>
+
+    </form>
+
+</div>

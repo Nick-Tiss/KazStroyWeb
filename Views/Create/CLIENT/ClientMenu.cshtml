@@ -1,0 +1,85 @@
+﻿@{
+    ViewData["Title"] =
+    "УПРАВЛЕНИЕ КЛИЕНТАМИ";
+}
+
+<div class="container">
+
+    <h1 class="text-center mb-5">
+
+        УПРАВЛЕНИЕ КЛИЕНТАМИ
+
+    </h1>
+
+
+    <div class="mb-4">
+
+        <a asp-controller="Create"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+
+            ← Назад
+
+        </a>
+
+    </div>
+
+
+    <div class="row g-4 justify-content-center">
+
+        <div class="col-md-10">
+
+            <div class="card">
+
+                <div class="card-body text-center py-4">
+
+                    <h3>
+
+                        Создать
+
+                    </h3>
+
+                    <a asp-action="Client"
+                       class="btn btn-warning">
+
+                        Открыть
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="col-md-10">
+
+            <div class="card">
+
+                <div class="card-body text-center py-4">
+
+                    <h3>
+
+                        Просмотр /
+                        редактирование
+
+                    </h3>
+
+                    <a asp-action="ClientList"
+                       class="btn btn-warning">
+
+                        Открыть
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

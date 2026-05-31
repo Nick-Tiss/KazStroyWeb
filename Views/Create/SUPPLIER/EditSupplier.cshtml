@@ -1,0 +1,92 @@
+﻿@model KazStroyWeb.Models.Supplier
+
+<div class="container">
+
+    <h2 class="text-center mb-5">
+
+        Редактирование поставщика
+
+    </h2>
+
+    <div class="mb-4">
+
+        <a asp-controller="Create"
+           asp-action="SupplierList"
+           class="btn btn-outline-secondary">
+
+            ← Назад
+
+        </a>
+
+    </div>
+
+    <form method="post">
+
+        <input asp-for="SupplierId"
+               hidden />
+
+        <div class="mb-3">
+
+            <label>
+
+                Название
+
+            </label>
+
+            <input asp-for="SupplierName"
+                   class="form-control" />
+
+        </div>
+
+
+        <div class="mb-3">
+
+            <label>
+
+                Контакты
+
+            </label>
+
+            <input asp-for="ContactInfo"
+                   class="form-control" />
+
+        </div>
+
+
+        <div class="mb-3">
+
+            <label>
+
+                ИНН
+
+            </label>
+
+            <input asp-for="Inn"
+                   class="form-control" />
+
+        </div>
+
+
+        <div class="mb-4">
+
+            <label>
+
+                Договор
+
+            </label>
+
+            <input asp-for="ContractNumber"
+                   class="form-control" />
+
+        </div>
+
+
+        <button class="btn btn-warning">
+
+            Сохранить
+
+        </button>
+
+    </form>
+
+</div>

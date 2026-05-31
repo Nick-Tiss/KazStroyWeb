@@ -1,0 +1,106 @@
+﻿@model List<KazStroyWeb.Models.Warehouse>
+
+<div class="container">
+
+    <h2 class="text-center mb-4">
+
+        Список складов
+
+    </h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+
+            @TempData["Success"]
+
+        </div>
+    }
+
+    <div class="mb-4">
+
+        <a asp-controller="Create"
+           asp-action="WarehouseMenu"
+           class="btn btn-outline-secondary">
+
+            ← Назад
+
+        </a>
+
+    </div>
+
+    <table class="table">
+
+        <thead>
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>Название</th>
+
+                <th>Адрес</th>
+
+                <th>Действия</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+
+                    <td>@item.WarehouseId</td>
+
+                    <td>@item.WarehouseName</td>
+
+                    <td>@item.Address</td>
+
+                    <td>
+
+                        <div class="d-flex gap-2">
+
+                            <a asp-controller="Create"
+                               asp-action="EditWarehouse"
+                               asp-route-id="@item.WarehouseId"
+                               class="btn btn-primary">
+
+                                Редактировать
+
+                            </a>
+
+
+                            <form method="post"
+                                  asp-controller="Create"
+                                  asp-action="DeleteWarehouse">
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@item.WarehouseId" />
+
+                                <button type="submit"
+                                        class="btn btn-danger"
+                                        onclick="return confirm(
+                                    'Удалить склад?')">
+
+                                    Удалить
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>

@@ -1,0 +1,114 @@
+﻿@model List<KazStroyWeb.Models.Supplier>
+
+<div class="container">
+
+    <h2 class="text-center mb-4">
+
+        Список поставщиков
+
+    </h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+
+            @TempData["Success"]
+
+        </div>
+    }
+
+    <div class="mb-4">
+
+        <a asp-controller="Create"
+           asp-action="SupplierMenu"
+           class="btn btn-outline-secondary">
+
+            ← Назад
+
+        </a>
+
+    </div>
+
+    <table class="table">
+
+        <thead>
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>Название</th>
+
+                <th>Контакты</th>
+
+                <th>ИНН</th>
+
+                <th>Договор</th>
+
+                <th>Действия</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+
+                    <td>@item.SupplierId</td>
+
+                    <td>@item.SupplierName</td>
+
+                    <td>@item.ContactInfo</td>
+
+                    <td>@item.Inn</td>
+
+                    <td>@item.ContractNumber</td>
+
+                    <td>
+
+                        <div class="d-flex gap-2">
+
+                            <a asp-controller="Create"
+                               asp-action="EditSupplier"
+                               asp-route-id="@item.SupplierId"
+                               class="btn btn-primary">
+
+                                Редактировать
+
+                            </a>
+
+
+                            <form method="post"
+                                  asp-controller="Create"
+                                  asp-action="DeleteSupplier">
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@item.SupplierId" />
+
+                                <button type="submit"
+                                        class="btn btn-danger"
+                                        onclick="return confirm(
+                                    'Удалить поставщика?')">
+
+                                    Удалить
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>
